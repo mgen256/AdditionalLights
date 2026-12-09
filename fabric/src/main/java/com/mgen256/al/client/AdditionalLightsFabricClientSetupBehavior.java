@@ -1,18 +1,20 @@
 package com.mgen256.al.client;
 
-import com.mgen256.al.client.color.ItemTextureColorCacheFabricReloadListenerBehavior;
+import com.mgen256.al.client.color.ItemTextureColorCacheCore;
+import com.mgen256.al.client.color.ItemTextureColorCacheReloadListenerCore;
 import com.mgen256.al.client.fire.FireSurfaceAtlasSourceCore;
 import com.mgen256.al.client.gui.CreativeTabOrderToggleBehavior;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.rendering.v1.SpriteSourceRegistry;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
-import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
+import net.minecraft.core.Registry;
 import net.minecraft.server.packs.PackType;
 
 public final class AdditionalLightsFabricClientSetupBehavior implements ClientModInitializer {
@@ -21,10 +23,14 @@ public final class AdditionalLightsFabricClientSetupBehavior implements ClientMo
 
     @Override
     public void onInitializeClient() {
-        SpriteSourceRegistry.register(FireSurfaceAtlasSourceCore.TYPE_ID, FireSurfaceAtlasSourceCore.CODEC);
+        Registry.register(
+                BuiltInClientRegistries.SPRITE_SOURCE_TYPE,
+                FireSurfaceAtlasSourceCore.TYPE_ID,
+                FireSurfaceAtlasSourceCore.CODEC);
 
-        ResourceManagerHelper.get(PackType.CLIENT_RESOURCES)
-                .registerReloadListener(new ItemTextureColorCacheFabricReloadListenerBehavior());
+        ResourceLoader.get(PackType.CLIENT_RESOURCES)
+                .registerReloadListener(
+                        ItemTextureColorCacheCore.RELOAD_LISTENER_ID, new ItemTextureColorCacheReloadListenerCore());
 
         ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
             if (!(screen instanceof CreativeModeInventoryScreen creativeScreen)) {
@@ -33,43 +39,35 @@ public final class AdditionalLightsFabricClientSetupBehavior implements ClientMo
 
             Button orderToggleButton =
                     ORDER_TOGGLE_BUTTONS.computeIfAbsent(
-                            screen,
-                            unusedScreen -> {
-                                Button created = CreativeTabOrderToggleBehavior.createButton(creativeScreen);
-                                ScreenEvents.beforeExtract(screen).register(
-                                        (currentScreen, graphics, mouseX, mouseY, tickDelta) ->
-                                                CreativeTabOrderToggleBehavior.updateButton(creativeScreen, created));
-                                ScreenEvents.remove(screen)
-                                        .register(
-                                                removedScreen -> {
-                                                    ORDER_TOGGLE_BUTTONS.remove(removedScreen);
-                                                    COLOR_SORT_BUTTONS.remove(removedScreen);
-                                                });
-                                return created;
-                            });
+                            screen, unusedScreen -> CreativeTabOrderToggleBehavior.createButton(creativeScreen));
 
             Button colorSortButton =
                     COLOR_SORT_BUTTONS.computeIfAbsent(
-                            screen,
-                            unusedScreen -> {
-                                Button created = CreativeTabOrderToggleBehavior.createColorSortButton(creativeScreen);
-                                ScreenEvents.beforeExtract(screen).register(
-                                        (currentScreen, graphics, mouseX, mouseY, tickDelta) ->
-                                                CreativeTabOrderToggleBehavior.updateColorSortButton(
-                                                        creativeScreen, created));
-                                return created;
-                            });
+                            screen, unusedScreen -> CreativeTabOrderToggleBehavior.createColorSortButton(creativeScreen));
 
-            var buttons = Screens.getWidgets(screen);
-            if (!buttons.contains(orderToggleButton)) {
-                buttons.add(orderToggleButton);
-            }
-            if (!buttons.contains(colorSortButton)) {
-                buttons.add(colorSortButton);
-            }
+            ScreenEvents.beforeExtract(screen).register(
+                    (currentScreen, graphics) -> updateCreativeTabWidgets(
+                            creativeScreen, orderToggleButton, colorSortButton));
+            ScreenEvents.remove(screen).register(
+                    removedScreen -> {
+                        ORDER_TOGGLE_BUTTONS.remove(removedScreen);
+                        COLOR_SORT_BUTTONS.remove(removedScreen);
+                    });
 
-            CreativeTabOrderToggleBehavior.updateButton(creativeScreen, orderToggleButton);
-            CreativeTabOrderToggleBehavior.updateColorSortButton(creativeScreen, colorSortButton);
+            updateCreativeTabWidgets(creativeScreen, orderToggleButton, colorSortButton);
         });
+    }
+
+    private static void updateCreativeTabWidgets(
+            final CreativeModeInventoryScreen screen, final Button orderButton, final Button colorButton) {
+        final var widgets = Screens.getWidgets(screen);
+        if (!widgets.contains(orderButton)) {
+            widgets.add(orderButton);
+        }
+        if (!widgets.contains(colorButton)) {
+            widgets.add(colorButton);
+        }
+        CreativeTabOrderToggleBehavior.updateButton(screen, orderButton);
+        CreativeTabOrderToggleBehavior.updateColorSortButton(screen, colorButton);
     }
 }

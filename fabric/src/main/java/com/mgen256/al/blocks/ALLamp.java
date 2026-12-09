@@ -41,8 +41,7 @@ public class ALLamp extends Block implements SimpleWaterloggedBlock, ModBlockSpe
     private final ResourceKey<Block> regKey;
 
     public ALLamp(Block mainblock, ResourceKey<Block> key) {
-        super(Properties.of()
-            .sound(mainblock.defaultBlockState().getSoundType())
+        super(BlockSoundSpec.withMaterialSound(Properties.of(), mainblock)
             .noCollision()
             .instabreak()
             .lightLevel(state -> LUMINANCE)
@@ -62,7 +61,7 @@ public class ALLamp extends Block implements SimpleWaterloggedBlock, ModBlockSpe
             protected FluidState getFluidState(LevelReader world, BlockPos pos) { return world.getFluidState(pos); }
 
             @Override
-            protected boolean isWaterFluid(FluidState state) { return state.getType() == Fluids.WATER; }
+            protected boolean isWaterSource(FluidState state) { return state.isSourceOfType(Fluids.WATER); }
 
             @Override
             protected boolean canBeReplaced(BlockState state) { return state.canBeReplaced(); }
@@ -133,7 +132,7 @@ public class ALLamp extends Block implements SimpleWaterloggedBlock, ModBlockSpe
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
 

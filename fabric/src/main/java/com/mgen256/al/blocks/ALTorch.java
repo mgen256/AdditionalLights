@@ -36,17 +36,14 @@ public class ALTorch extends TorchBlock
     private BlockSpec myKey;
     private final ResourceKey<Block> regKey;
 
-    
     public static Properties createSettings(Block mainblock, ResourceKey<Block> key) {
-        return Properties.of()
-            .sound(mainblock.defaultBlockState().getSoundType())
+        return BlockSoundSpec.withMaterialSound(Properties.of(), mainblock)
             .noCollision()
             .instabreak()
             .lightLevel(value -> value.getValue(FIRE_TYPE).toCore().getLuminance())
             .setId(key);
     }
 
-    
     public ALTorch(Block mainblock, ResourceKey<Block> key) {
         super(ParticleTypes.FLAME, createSettings(mainblock, key));
         this.regKey = key;

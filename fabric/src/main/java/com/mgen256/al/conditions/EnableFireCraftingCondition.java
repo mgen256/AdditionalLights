@@ -5,8 +5,8 @@ import com.mgen256.al.config.AdditionalLightsConfig;
 import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.RegistryOps;
 
 public final class EnableFireCraftingCondition implements ResourceCondition {
     private static final EnableFireCraftingCondition INSTANCE = new EnableFireCraftingCondition();
@@ -23,7 +23,7 @@ public final class EnableFireCraftingCondition implements ResourceCondition {
     }
 
     @Override
-    public boolean test(RegistryOps.RegistryInfoLookup context) {
+    public boolean test(HolderGetter.Provider context) {
         AdditionalLightsConfig.load();
         return AdditionalLightsConfig.get().enableFireCrafting;
     }

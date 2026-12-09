@@ -1,6 +1,7 @@
 package com.mgen256.al.blocks;
 
 import java.util.Map;
+import java.util.Optional;
 
 import com.mgen256.al.FireTypes;
 import com.mgen256.al.PedestalTypes;
@@ -14,7 +15,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -37,7 +39,7 @@ public class Fire_Light extends FireBase {
                 .noCollision()
                 .instabreak()
                 .mapColor(MapColor.SNOW)
-                .sound(SoundType.WOOL)
+                .sound(BlockSoundSets.WOOL)
                 .lightLevel(state -> FireTypes.LIGHT.getLuminance(state.getValue(LIT)))
                 .setId(key),
                 key);
@@ -88,11 +90,11 @@ public class Fire_Light extends FireBase {
     }
 
     @Override
-    protected SoundType getSoundType(final BlockState state) {
+    protected Optional<ResourceKey<BlockSoundSet>> getSounds(final BlockState state) {
         return LightFireBlockBreakSpec.shouldUseSilentFallbackSound(
                         state.getValue(SUMMONED))
-                ? SoundType.EMPTY
-                : super.getSoundType(state);
+                ? Optional.empty()
+                : super.getSounds(state);
     }
 
     @Override

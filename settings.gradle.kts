@@ -8,8 +8,8 @@ pluginManagement {
     }
 
     plugins {
-        id("net.fabricmc.fabric-loom") version "1.17.21"
-        id("net.neoforged.moddev") version "2.0.147"
+        id("net.fabricmc.fabric-loom") version "1.19.7"
+        id("net.neoforged.moddev") version "2.0.150"
     }
 }
 plugins {

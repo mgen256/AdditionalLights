@@ -9,7 +9,6 @@ import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -39,16 +38,13 @@ public class ALTorch extends TorchBlock
     );
 
     private final ALTorchCore<VoxelShape> core;
-    
     public static Properties createProps( Block mainblock, String name ){
-        return BlockBehaviour.Properties.of()
+        return BlockSoundSpec.withMaterialSound(Properties.of(), mainblock)
             .noCollision()
             .instabreak()
             .lightLevel(state -> state.getValue(FIRE_TYPE).toCore().getLuminance())
-            .sound(mainblock.defaultBlockState().getSoundType())
             .setId(AdditionalLightsNeoForge.createResourceKey(name));
     }
-    
     public ALTorch( Block mainblock, String name ) {
         super(ParticleTypes.FLAME, ALTorch.createProps(mainblock, name) );
 
@@ -59,15 +55,12 @@ public class ALTorch extends TorchBlock
             .setValue(FIRE_TYPE, NeoForgeFireTypesAdapter.fromCore(FireTypes.NORMAL))
             .setValue(PREVIOUS_FIRE_TYPE, NeoForgeFireTypesAdapter.fromCore(FireTypes.NORMAL)));
     }
-        
     private BlockSpec myKey;
     private String name;
-    
     @Override
     public void setMyKey(BlockSpec key) {
         myKey = key;
     }
-    
     @Override
     public String getRegName() {
         return name;
@@ -102,14 +95,12 @@ public class ALTorch extends TorchBlock
         double d1 = pos.getY() + 0.7D;
         double d2 = pos.getZ() + 0.5D;
         level.addParticle(ParticleTypes.SMOKE, d0, d1, d2, 0.0D, 0.0D, 0.0D);
-        
         ParticleOptions particleOption;
         particleOption = fireType == FireTypes.SOUL ? ParticleTypes.SOUL_FIRE_FLAME : ParticleTypes.FLAME;
 
         level.addParticle(particleOption, d0, d1, d2, 0.0D, 0.0D, 0.0D);
      }
 
-        
     @Override
     public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
 
@@ -121,7 +112,7 @@ public class ALTorch extends TorchBlock
 
     @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
-        if( placer == null ) 
+        if( placer == null )
             return;
 
         if (placer.getOffhandItem().getItem() instanceof FireTypeWandTrait wand && wand.supportsAutomaticPlacementOnTorch()) {

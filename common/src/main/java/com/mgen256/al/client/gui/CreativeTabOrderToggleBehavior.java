@@ -92,7 +92,7 @@ public final class CreativeTabOrderToggleBehavior {
         synchronizeSavedToggleState(screen, selectedTab);
         boolean showButton = searchBox != null && searchBox.isVisible() && isAdditionalLightsTab(selectedTab);
 
-        button.visible = showButton;
+        button.setVisible(showButton);
         button.active = showButton;
         if (!showButton) {
             return;

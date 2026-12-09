@@ -1,5 +1,8 @@
 # Changelog
 
+## [26.4-3.1.4] - 2026-12-09
+- Update to 26.4.
+
 ## [26.3-3.1.4] - 2026-10-08
 - Update config registration for compatibility with NeoForge 26.3.0.37-beta and newer.
 - Keep the existing additional_lights-common.toml filename to preserve saved settings.

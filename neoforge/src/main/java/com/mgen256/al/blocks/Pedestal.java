@@ -197,7 +197,7 @@ public abstract class Pedestal extends ModBlock
     @Override
     public FluidState getFluidState(BlockState state) {
         return state.getValue(BlockStateProperties.WATERLOGGED)  == Boolean.TRUE
-            ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+            ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     private Block getFireBlock(BlockState state){

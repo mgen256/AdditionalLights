@@ -10,7 +10,7 @@ import java.util.Map;
 import javax.annotation.Nullable;
 
 import com.mgen256.al.AdditionalLightsNeoForge;
-import com.mgen256.al.ModSoundList;
+import com.mgen256.al.CommonConstants;
 import com.mgen256.al.PedestalTypes;
 import com.mgen256.al.blocks.FireBaseCore;
 
@@ -23,7 +23,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -32,6 +34,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -39,7 +42,6 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.level.storage.loot.LootParams;
-import net.neoforged.neoforge.common.util.DeferredSoundType;
 
 
 public abstract class FireBase extends ModBlock
@@ -60,13 +62,15 @@ public abstract class FireBase extends ModBlock
 
     private static final VoxelShape COLLISION_SHAPE = Block.box(0, 0, 0, 16, 0, 16);
 
+    private static final ResourceKey<BlockSoundSet> FIRE_SOUNDS = ResourceKey.create(
+            Registries.BLOCK_SOUND_SET, Identifier.fromNamespaceAndPath(CommonConstants.MOD_ID, "fire"));
+
     protected static Properties createProps( MapColor mapColor, String name ){
         return BlockBehaviour.Properties.of()
             .instabreak()
             .noCollision()
             .mapColor( mapColor )
-            .sound( new DeferredSoundType(1.5F, 1.0F,() -> AdditionalLightsNeoForge.getSound( ModSoundList.Fire_Extinguish ), () -> SoundEvents.WOOL_STEP
-            , () -> SoundEvents.STONE_PLACE, () -> SoundEvents.WOOL_HIT, () -> SoundEvents.WOOL_FALL ) )
+            .sound(FIRE_SOUNDS)
             .setId(AdditionalLightsNeoForge.createResourceKey(name))
             ;
     }

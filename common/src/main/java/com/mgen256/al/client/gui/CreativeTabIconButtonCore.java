@@ -4,10 +4,10 @@ import com.mgen256.al.CommonConstants;
 import java.util.function.BooleanSupplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.WidgetSprites;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -54,12 +54,11 @@ final class CreativeTabIconButtonCore extends ImageButton {
     }
 
     @Override
-    public void extractContents(
-            final GuiGraphicsExtractor guiGraphics, final int mouseX, final int mouseY, final float partialTick) {
+    public void extractContents(final GuiGraphicsExtractor guiGraphics) {
         final WidgetSprites backgroundSprites =
                 this.selectedStateSupplier.getAsBoolean() ? ENABLED_BACKGROUND_SPRITES : DISABLED_BACKGROUND_SPRITES;
         guiGraphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 backgroundSprites.get(this.isActive(), this.isHovered()),
                 this.getX(),
                 this.getY(),

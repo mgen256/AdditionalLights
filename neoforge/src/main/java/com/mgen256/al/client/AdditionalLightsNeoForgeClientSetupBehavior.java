@@ -6,14 +6,15 @@ import com.mgen256.al.client.fire.FireSurfaceAtlasSourceCore;
 import com.mgen256.al.client.gui.CreativeTabOrderToggleBehavior;
 import java.util.Map;
 import java.util.WeakHashMap;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
-import net.neoforged.neoforge.client.event.RegisterSpriteSourcesEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 public final class AdditionalLightsNeoForgeClientSetupBehavior {
     private static final Map<Screen, Button> ORDER_TOGGLE_BUTTONS = new WeakHashMap<>();
@@ -31,8 +32,11 @@ public final class AdditionalLightsNeoForgeClientSetupBehavior {
         event.addListener(ItemTextureColorCacheCore.RELOAD_LISTENER_ID, new ItemTextureColorCacheReloadListenerCore());
     }
 
-    public static void registerSpriteSources(final RegisterSpriteSourcesEvent event) {
-        event.register(FireSurfaceAtlasSourceCore.TYPE_ID, FireSurfaceAtlasSourceCore.CODEC);
+    public static void registerSpriteSources(final RegisterEvent event) {
+        event.register(
+                ClientRegistries.SPRITE_SOURCE_TYPE,
+                FireSurfaceAtlasSourceCore.TYPE_ID,
+                () -> FireSurfaceAtlasSourceCore.CODEC);
     }
 
     private static void onScreenInitPost(final ScreenEvent.Init.Post event) {

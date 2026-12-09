@@ -30,7 +30,7 @@ public abstract class ALLampCore<S, W, P, B, D, F>
 
     protected abstract B getBlockState(W world, P pos);
     protected abstract F getFluidState(W world, P pos);
-    protected abstract boolean isWaterFluid(F state);
+    protected abstract boolean isWaterSource(F state);
     protected abstract boolean canBeReplaced(B state);
     protected abstract boolean isAir(B state);
     protected abstract boolean isWaterBlock(B state);
@@ -50,7 +50,7 @@ public abstract class ALLampCore<S, W, P, B, D, F>
     }
 
     public B getPlacementState(W world, P pos, D side) {
-        boolean water = isWaterFluid(getFluidState(world, pos));
+        boolean water = isWaterSource(getFluidState(world, pos));
         D dir = willBeReplaced(world, pos) ? up() : side;
         return withWaterlogged(withFacing(defaultState(), dir), water);
     }

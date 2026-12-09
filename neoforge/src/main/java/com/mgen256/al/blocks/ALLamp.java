@@ -1,7 +1,6 @@
 package com.mgen256.al.blocks;
 
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -41,8 +40,7 @@ public class ALLamp extends ModBlock implements SimpleWaterloggedBlock, ALLampSp
     private final ALLampCore<VoxelShape, LevelReader, BlockPos, BlockState, Direction, FluidState> core;
 
     private static Properties createProps( Block mainblock, String name ){
-        return BlockBehaviour.Properties.of()
-            .sound( mainblock.defaultBlockState().getSoundType() )
+        return BlockSoundSpec.withMaterialSound(Properties.of(), mainblock)
             .mapColor( MapColor.NONE )
             .pushReaction( PushReaction.PUSH_PULL )
             .instabreak()
@@ -67,7 +65,7 @@ public class ALLamp extends ModBlock implements SimpleWaterloggedBlock, ALLampSp
             protected FluidState getFluidState(LevelReader level, BlockPos pos) { return level.getFluidState(pos); }
 
             @Override
-            protected boolean isWaterFluid(FluidState state) { return state.getType() == Fluids.WATER; }
+            protected boolean isWaterSource(FluidState state) { return state.isSourceOfType(Fluids.WATER); }
 
             @Override
             protected boolean canBeReplaced(BlockState state) { return state.canBeReplaced(); }
@@ -128,7 +126,7 @@ public class ALLamp extends ModBlock implements SimpleWaterloggedBlock, ALLampSp
     }
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(BlockStateProperties.WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(BlockStateProperties.WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override

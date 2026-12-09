@@ -74,11 +74,7 @@ public final class AdditionalLightsConfigScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(
-            final GuiGraphicsExtractor graphics,
-            final int mouseX,
-            final int mouseY,
-            final float partialTick) {
+    public void extractRenderState(final GuiGraphicsExtractor graphics) {
         graphics.centeredText(this.font, this.title, this.width / 2, 20, 0xFFFFFF);
         graphics.centeredText(
                 this.font,
@@ -97,6 +93,6 @@ public final class AdditionalLightsConfigScreen extends Screen {
             descriptionY += 12;
         }
 
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
     }
 }

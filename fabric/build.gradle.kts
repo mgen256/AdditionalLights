@@ -18,7 +18,7 @@ loom {
     }
 
     runConfigs.configureEach {
-        runDir = developmentRunDirectory
+        runDirectory.set(layout.projectDirectory.dir(developmentRunDirectory))
     }
 }
 

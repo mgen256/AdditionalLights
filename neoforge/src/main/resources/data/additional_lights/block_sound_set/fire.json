@@ -1,0 +1,8 @@
+{
+    "volume": 1.5,
+    "break_sound": "additional_lights:fire_extinguish",
+    "step_sound": "minecraft:block.wool.step",
+    "place_sound": "minecraft:block.stone.place",
+    "hit_sound": "minecraft:block.wool.hit",
+    "fall_sound": "minecraft:block.wool.fall"
+}
